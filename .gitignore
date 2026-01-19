@@ -1,0 +1,16 @@
+# Bỏ qua Database (để người tải về tự init db mới)
+*.sqlite3
+
+# Bỏ qua file rác Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Bỏ qua môi trường ảo (nếu có)
+venv/
+env/
+.env
+
+# File hệ thống
+.DS_Store
+Thumbs.db

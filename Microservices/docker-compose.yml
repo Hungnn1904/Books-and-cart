@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  book_service:
+    build: .
+    command: sh -c "cd book_service && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8001:8000"
+    volumes:
+      - .:/app
+
+  cart_service:
+    build: .
+    command: sh -c "cd cart_service && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8002:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - book_service
+
+  customer_service:
+    build: .
+    command: sh -c "cd customer_service && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8003:8000"
+    volumes:
+      - .:/app
